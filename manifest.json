@@ -1,0 +1,41 @@
+{
+    "schemaVersion": "1.0.0",
+    "name": "alluxio-azure-bundle",
+    "version": "1.0.0",
+    "registry": "your-acr-name.azurecr.io",
+    "chart": "chart/alluxio-azure-bundle",
+    "parameters": [
+        {
+            "name": "cluster.properties.license",
+            "displayName": "Alluxio License",
+            "description": "The license key for Alluxio Enterprise",
+            "value": {
+                "path": "cluster.license"
+            }
+        },
+        {
+            "name": "cluster.worker.count",
+            "displayName": "Worker Count",
+            "description": "Number of Alluxio worker replicas",
+            "value": {
+                "path": "cluster.workerCount"
+            }
+        },
+        {
+            "name": "cluster.properties.stsCredentials",
+            "displayName": "STS Credentials",
+            "description": "JSON string for STS Credentials",
+            "value": {
+                "path": "cluster.stsCredentials"
+            }
+        },
+        {
+            "name": "cluster.properties.privilegedUsersCredentials",
+            "displayName": "Privileged Users Credentials",
+            "description": "JSON string for Privileged Users",
+            "value": {
+                "path": "cluster.privilegedUsersCredentials"
+            }
+        }
+    ]
+}

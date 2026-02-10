@@ -1,0 +1,9 @@
+dependencies:
+- name: common
+  repository: file://../common
+  version: 3.4.1
+- name: fdb-operator
+  repository: file://../fdb-operator
+  version: 0.2.0
+digest: sha256:e51bed4986ce447cbb6beda783480e0447f15642c9162013d11e976b1631e4cd
+generated: "2025-10-24T05:29:25.511513843-07:00"

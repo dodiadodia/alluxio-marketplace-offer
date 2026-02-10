@@ -1,0 +1,67 @@
+#
+# The Alluxio Open Foundation licenses this work under the Apache License, version 2.0
+# (the "License"). You may not use this work except in compliance with the License, which is
+# available at www.apache.org/licenses/LICENSE-2.0
+#
+# This software is distributed on an "AS IS" basis, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+# either express or implied, as more fully set forth in the License.
+#
+# See the NOTICE file distributed with this work for information regarding copyright ownership.
+#
+
+# The following value should not be modified in the usual case.
+nameOverride: ""
+fullnameOverride: alluxio
+
+global:
+  image: registry.cn-beijing.aliyuncs.com/dodia/k8s-operator
+  imageTag: 3.4.1
+  imagePullSecrets:
+
+image: registry.cn-beijing.aliyuncs.com/dodia/k8s-operator
+imageTag: 3.4.1
+imagePullPolicy: IfNotPresent
+imagePullSecrets:
+
+console:
+  web:
+    authType: none
+
+clusterController:
+  resources:
+    limits:
+      cpu: 500m
+      memory: 512Mi
+    requests:
+      cpu: 10m
+      memory: 64Mi
+
+ufsController:
+  resources:
+    limits:
+      cpu: 500m
+      memory: 256Mi
+    requests:
+      cpu: 10m
+      memory: 64Mi
+
+collectinfoController:
+  resources:
+    limits:
+      cpu: 500m
+      memory: 256Mi
+    requests:
+      cpu: 10m
+      memory: 64Mi
+
+alluxio-csi:
+  enabled: true
+  fullnameOverride: alluxio
+
+  controllerPlugin:
+    provisioner:
+      image: public.ecr.aws/l7v4q9o1/alluxio-poc/csi-provisioner:v2.0.5
+
+  nodePlugin:
+    driverRegistrar:
+      image: public.ecr.aws/l7v4q9o1/alluxio-poc/csi-node-driver-registrar:v2.0.0
